@@ -6,6 +6,8 @@
     <title>Stauby Speed Shop | Precision Hood Prop Kit</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- 3D Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <!-- Google Fonts for StanceWorks Editorial Serif Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,12 +43,24 @@
             Machined from 304 Stainless Steel to provide optimal stiffness, reduce play, and support the hood. Batch 1 of the Hood Prop is now available to order. 
         </p>
         
-        <!-- Large StanceWorks-style Imagery Placeholder -->
-        <div class="w-full bg-zinc-900 border border-zinc-800 rounded-sm aspect-video overflow-hidden relative shadow-2xl my-12 flex items-center justify-center">
-            <div class="text-center p-8">
-                <p class="font-serif-editorial text-zinc-600 text-sm tracking-widest uppercase mb-2">[ HERO PROTOTYPE PHOTOGRAPHY ]</p>
-                <p class="text-zinc-600 text-xs font-light">Replace with a high-contrast hero photo or CAD rendering</p>
-            </div>
+        <!-- Interactive 3D CAD Viewer -->
+        <div class="w-full bg-zinc-900 border border-zinc-800 rounded-sm aspect-video overflow-hidden relative shadow-2xl my-12">
+            <model-viewer
+                src="hood-prop.glb"
+                alt="3D CAD model of the Precision Hood Prop Kit"
+                camera-controls
+                auto-rotate
+                rotation-per-second="15deg"
+                shadow-intensity="1"
+                exposure="1.1"
+                environment-image="neutral"
+                style="width: 100%; height: 100%; background-color: #18181b;"
+            >
+                <div slot="interaction-prompt" class="hidden"></div>
+            </model-viewer>
+            <p class="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.2em] text-zinc-500 pointer-events-none">
+                Drag to Rotate &bull; Scroll to Zoom
+            </p>
         </div>
     </header>
 
